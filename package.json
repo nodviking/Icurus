@@ -1,0 +1,12 @@
+{
+	"name": "icurus-root",
+	"private": true,
+	"description": "Convenience scripts so pnpm works from the repository root; the front end lives in app/.",
+	"scripts": {
+		"postinstall": "pnpm --dir app install",
+		"dev": "pnpm --dir app dev",
+		"tauri": "pnpm --dir app tauri",
+		"check": "pnpm --dir app check",
+		"test": "pnpm --dir app test"
+	}
+}

@@ -1,0 +1,47 @@
+# Local ICURUS infrastructure (ICU-VIS-001 §12): PostGIS, Redis, S3-compatible storage, the COG tile
+# server and a mail catcher. `docker compose -f infra/docker-compose.yml up -d`
+name: icurus
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: icurus
+      POSTGRES_PASSWORD: icurus
+      POSTGRES_DB: icurus
+    ports: ["5433:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U icurus"]
+      interval: 5s
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: icurus
+      MINIO_ROOT_PASSWORD: icurus-dev-secret
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [objects:/data]
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on: [minio]
+    entrypoint: >
+      sh -c "sleep 3; mc alias set local http://minio:9000 icurus icurus-dev-secret && mc mb -p local/icurus && echo bucket ready"
+  titiler:
+    image: ghcr.io/developmentseed/titiler:0.21.1
+    environment:
+      AWS_ACCESS_KEY_ID: icurus
+      AWS_SECRET_ACCESS_KEY: icurus-dev-secret
+      AWS_S3_ENDPOINT: minio:9000
+      AWS_HTTPS: "NO"
+      AWS_VIRTUAL_HOSTING: "FALSE"
+      CORS_ORIGINS: "*"
+    ports: ["8001:80"]
+  mailpit:
+    image: axllent/mailpit:v1.24
+    ports: ["1025:1025", "8025:8025"]
+volumes:
+  db:
+  objects:
