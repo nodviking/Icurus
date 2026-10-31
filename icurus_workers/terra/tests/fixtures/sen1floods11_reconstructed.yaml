@@ -1,0 +1,44 @@
+# Reconstruction of the data and model sections of
+# huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11/config.yaml (read 31 Oct 2026),
+# used only to test that TerraTorch >=1.2 builds this head. The worker always uses the published file.
+seed_everything: 0
+trainer:
+  accelerator: cpu
+  devices: 1
+  logger: false
+  enable_checkpointing: false
+data:
+  class_path: terratorch.datamodules.Sen1Floods11NonGeoDataModule
+  init_args:
+    data_root: /nonexistent/sen1floods11
+    batch_size: 16
+    num_workers: 8
+    bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+    test_transform:
+    - class_path: albumentations.pytorch.ToTensorV2
+      init_args:
+        transpose_mask: false
+        p: 1.0
+    drop_last: true
+    constant_scale: 0.0001
+    no_data_replace: 0.0
+    no_label_replace: -1
+    use_metadata: false
+model:
+  class_path: terratorch.tasks.SemanticSegmentationTask
+  init_args:
+    model_args:
+      backbone_pretrained: false
+      backbone: prithvi_eo_v2_300_tl
+      decoder: UperNetDecoder
+      decoder_channels: 256
+      num_classes: 2
+      rescale: true
+      backbone_bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+      head_dropout: 0.1
+      necks:
+      - name: SelectIndices
+        indices: [5, 11, 17, 23]
+      - name: ReshapeTokensToImage
+      - name: LearnedInterpolateToPyramidal
+    model_factory: EncoderDecoderFactory
