@@ -1,0 +1,47 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+/build-docs
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Logs
+dooing.json
+
+# gitingest
+# pnpm-lock.yaml
+# package-lock.json
+# yarn.lock
+
+# Playwright
+/test-results
+/playwright-report
+/src-setup/dist
+
+# Stripped parts (pnpm fw strip / restore)
+/.trash
+
+# Rust build output of bundled plugins
+/plugins/*/wasm/target
+
+FANWIT-Specification.pdf
+# plugin signing keys (fw plugin keygen)
+*.key
