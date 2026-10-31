@@ -1,0 +1,26 @@
+#:schema https://fanwit.dev/schema/layout-1.json
+# ICURUS: one full-window shell. The shell draws its own top bar (it doubles as the desktop title
+# bar) and both grammars of ICU-IA-001; the regions and sizes inside it are fixed by IA §8, and the
+# state lives in the URL, so this layout never changes at run time.
+version = 1
+preset = "icurus"
+
+[window.main]
+kind = "main"
+frame = "workbench"
+title = "${app.name}"
+
+[window.main.regions]
+titlebar = { visible = false }
+main = { node = "shell" }
+statusbar = { visible = false }
+
+[node.shell]
+type = "tabs"
+strip = "hidden"
+locked = true
+closable = false
+panes = ["shell"]
+
+[pane.shell]
+view = "icurus.shell"
