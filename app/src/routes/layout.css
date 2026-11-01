@@ -1,0 +1,420 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Default token values (theme "fanwit-default"). The Theme Manager writes the active theme into
+ * <style id="fw-theme"> which overrides these; they only matter before the first theme apply.
+ */
+:root {
+	--radius: 0.5rem;
+	--border-width: 1px;
+	--font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+	--font-size: 13px;
+	--line-height: 1.45;
+	--ui-scale: 1;
+	--duration-fast: 120ms;
+	--duration-base: 200ms;
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+	--control-h: 28px;
+	--row-h: 26px;
+	--tab-h: 35px;
+	--pad: 12px;
+
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.141 0.005 285.823);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.141 0.005 285.823);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.141 0.005 285.823);
+	--primary: oklch(0.21 0.006 285.885);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.967 0.001 286.375);
+	--secondary-foreground: oklch(0.21 0.006 285.885);
+	--muted: oklch(0.967 0.001 286.375);
+	--muted-foreground: oklch(0.552 0.016 285.938);
+	--accent: oklch(0.967 0.001 286.375);
+	--accent-foreground: oklch(0.21 0.006 285.885);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.92 0.004 286.32);
+	--input: oklch(0.92 0.004 286.32);
+	--ring: oklch(0.705 0.015 286.067);
+	--chart-1: oklch(0.646 0.222 41.116);
+	--chart-2: oklch(0.6 0.118 184.704);
+	--chart-3: oklch(0.398 0.07 227.392);
+	--chart-4: oklch(0.828 0.189 84.429);
+	--chart-5: oklch(0.769 0.188 70.08);
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.141 0.005 285.823);
+	--sidebar-primary: oklch(0.21 0.006 285.885);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.967 0.001 286.375);
+	--sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+	--sidebar-border: oklch(0.92 0.004 286.32);
+	--sidebar-ring: oklch(0.705 0.015 286.067);
+
+	--titlebar: oklch(0.967 0.001 286.375);
+	--titlebar-foreground: oklch(0.21 0.006 285.885);
+	--activity: oklch(0.945 0.002 286.32);
+	--activity-foreground: oklch(0.552 0.016 285.938);
+	--activity-active: oklch(0.21 0.006 285.885);
+	--tab: oklch(0.967 0.001 286.375);
+	--tab-active: oklch(1 0 0);
+	--tab-foreground: oklch(0.21 0.006 285.885);
+	--tab-border: oklch(0.55 0.2 260);
+	--statusbar: oklch(0.967 0.001 286.375);
+	--statusbar-foreground: oklch(0.37 0.013 285.805);
+	--panel: oklch(1 0 0);
+	--splitter: oklch(0.92 0.004 286.32);
+	--splitter-hover: oklch(0.55 0.2 260);
+	--drop-target: oklch(0.55 0.2 260 / 0.18);
+	--selection: oklch(0.55 0.2 260 / 0.16);
+	--scrollbar: oklch(0.552 0.016 285.938 / 0.3);
+	--scrollbar-hover: oklch(0.552 0.016 285.938 / 0.55);
+
+	--success: oklch(0.6 0.15 150);
+	--success-foreground: oklch(0.985 0 0);
+	--success-muted: oklch(0.6 0.15 150 / 0.14);
+	--warning: oklch(0.75 0.16 75);
+	--warning-foreground: oklch(0.2 0.02 75);
+	--warning-muted: oklch(0.75 0.16 75 / 0.16);
+	--info: oklch(0.6 0.15 250);
+	--info-foreground: oklch(0.985 0 0);
+	--info-muted: oklch(0.6 0.15 250 / 0.14);
+
+	--shadow-sm: 0 1px 2px oklch(0 0 0 / 0.08);
+	--shadow-md: 0 4px 12px oklch(0 0 0 / 0.12);
+	--shadow-lg: 0 12px 32px oklch(0 0 0 / 0.18);
+}
+
+.dark {
+	--background: oklch(0.141 0.005 285.823);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.21 0.006 285.885);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.21 0.006 285.885);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.92 0.004 286.32);
+	--primary-foreground: oklch(0.21 0.006 285.885);
+	--secondary: oklch(0.274 0.006 286.033);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.274 0.006 286.033);
+	--muted-foreground: oklch(0.705 0.015 286.067);
+	--accent: oklch(0.274 0.006 286.033);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.552 0.016 285.938);
+	--sidebar: oklch(0.18 0.006 285.885);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.274 0.006 286.033);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.552 0.016 285.938);
+
+	--titlebar: oklch(0.18 0.006 285.885);
+	--titlebar-foreground: oklch(0.85 0.01 286);
+	--activity: oklch(0.16 0.006 285.885);
+	--activity-foreground: oklch(0.6 0.015 286.067);
+	--activity-active: oklch(0.985 0 0);
+	--tab: oklch(0.18 0.006 285.885);
+	--tab-active: oklch(0.141 0.005 285.823);
+	--tab-foreground: oklch(0.85 0.01 286);
+	--tab-border: oklch(0.65 0.18 260);
+	--statusbar: oklch(0.18 0.006 285.885);
+	--statusbar-foreground: oklch(0.75 0.01 286);
+	--panel: oklch(0.141 0.005 285.823);
+	--splitter: oklch(1 0 0 / 10%);
+	--splitter-hover: oklch(0.65 0.18 260);
+	--drop-target: oklch(0.65 0.18 260 / 0.22);
+	--selection: oklch(0.65 0.18 260 / 0.22);
+	--scrollbar: oklch(1 0 0 / 0.16);
+	--scrollbar-hover: oklch(1 0 0 / 0.3);
+	--warning-foreground: oklch(0.2 0.02 75);
+}
+
+@theme inline {
+	/* ICURUS tokens (src/app/modules/icurus/themes/icurus.toml) */
+	--color-stage: var(--stage);
+	--color-brand-soft: var(--brand-soft);
+	--color-frame: var(--frame, var(--background));
+	--color-raised: var(--raised, var(--card));
+	--color-nav-active: var(--nav-active, var(--accent));
+	--color-nav-active-foreground: var(--nav-active-foreground, var(--foreground));
+	--color-grade-a: var(--grade-a);
+	--color-grade-b: var(--grade-b);
+	--color-grade-c: var(--grade-c);
+	--color-grade-d: var(--grade-d);
+	--color-check-pass: var(--check-pass);
+	--color-check-warn: var(--check-warn);
+	--color-check-fail: var(--check-fail);
+	--color-check-muted: var(--check-muted);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-titlebar: var(--titlebar);
+	--color-titlebar-foreground: var(--titlebar-foreground);
+	--color-activity: var(--activity);
+	--color-activity-foreground: var(--activity-foreground);
+	--color-activity-active: var(--activity-active);
+	--color-tab: var(--tab);
+	--color-tab-active: var(--tab-active);
+	--color-tab-foreground: var(--tab-foreground);
+	--color-tab-border: var(--tab-border);
+	--color-statusbar: var(--statusbar);
+	--color-statusbar-foreground: var(--statusbar-foreground);
+	--color-panel: var(--panel);
+	--color-splitter: var(--splitter);
+	--color-splitter-hover: var(--splitter-hover);
+	--color-drop-target: var(--drop-target);
+	--color-selection: var(--selection);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-success-muted: var(--success-muted);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-warning-muted: var(--warning-muted);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-info-muted: var(--info-muted);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html,
+	body {
+		height: 100%;
+		overflow: hidden;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-family: var(--font-sans);
+		font-size: var(--font-size);
+		line-height: var(--line-height);
+		zoom: var(--ui-scale);
+		-webkit-font-smoothing: antialiased;
+		user-select: none;
+	}
+	input,
+	textarea,
+	[contenteditable="true"],
+	.selectable {
+		user-select: text;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 1px;
+	}
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--scrollbar);
+		border-radius: 8px;
+		border: 2px solid transparent;
+		background-clip: content-box;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--scrollbar-hover);
+		background-clip: content-box;
+		border: 2px solid transparent;
+	}
+	::selection {
+		background: var(--selection);
+	}
+}
+
+/*
+ * Press feedback. Buttons dip and spring back through GSAP (motion.ts attachPress: the scale
+ * depends on the button's size); full width rows, tabs and menu items flash a shade here.
+ * No transform in these transitions: a CSS transition would fight GSAP's per frame updates.
+ * Opt out with data-no-press.
+ */
+@layer base {
+	:root {
+		--press-filter: brightness(0.94);
+	}
+	.dark {
+		--press-filter: brightness(1.18);
+	}
+	:where(button, [role="button"], a[href], summary, [role="tab"], [role="treeitem"], [role="option"], [role^="menuitem"]) {
+		transition-property: color, background-color, border-color, box-shadow, opacity, filter;
+		transition-duration: var(--duration-fast);
+		transition-timing-function: var(--ease-standard);
+	}
+	:where(button.w-full, [role="tab"], [role="treeitem"], [role="option"], [role^="menuitem"]):where(:not(:disabled, [aria-disabled="true"], [data-no-press])):active {
+		filter: var(--press-filter);
+		transition-duration: 40ms;
+	}
+}
+
+@layer components {
+	.fw-btn {
+		@apply inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50;
+		height: var(--control-h);
+	}
+	.fw-btn-primary {
+		@apply border-transparent bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground;
+	}
+	.fw-btn-ghost {
+		@apply border-transparent bg-transparent shadow-none;
+	}
+	.fw-btn-danger {
+		@apply border-transparent bg-destructive text-white hover:bg-destructive/90;
+	}
+	.fw-icon-btn {
+		@apply inline-flex size-6 items-center justify-center rounded text-muted-foreground transition-[color,background-color] duration-(--duration-fast) hover:bg-accent hover:text-foreground disabled:opacity-40;
+	}
+	.fw-input {
+		@apply w-full rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40;
+		height: var(--control-h);
+	}
+	.fw-row {
+		@apply flex items-center gap-2 px-2 text-sm;
+		min-height: var(--row-h);
+	}
+	.fw-menu-row {
+		@apply flex w-full cursor-default items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent;
+		min-height: var(--row-h);
+	}
+	/* custom title bars: room for the macOS traffic lights (set by TitleBar) */
+	.fw-titlebar-inset {
+		padding-left: var(--fw-titlebar-inset, 0px);
+	}
+	/* ICURUS: a strip above the sidebar logo for the macOS traffic lights (set by the shell) */
+	.icu-traffic {
+		padding-top: var(--icu-traffic, 0px);
+	}
+	.fw-section-title {
+		@apply px-3 pt-3 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase;
+	}
+}
+
+/* Manual and other long form text */
+.fw-prose {
+	line-height: 1.6;
+	font-size: 14px;
+	max-width: 860px;
+}
+.fw-prose h1 { font-size: 24px; font-weight: 650; margin: 0 0 12px; }
+.fw-prose h2 { font-size: 18px; font-weight: 600; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.fw-prose h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+.fw-prose p, .fw-prose ul, .fw-prose ol, .fw-prose table, .fw-prose pre, .fw-prose blockquote { margin: 0 0 12px; }
+.fw-prose ul { list-style: disc; padding-left: 22px; }
+.fw-prose ol { list-style: decimal; padding-left: 22px; }
+.fw-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.fw-prose code { font-family: var(--font-mono); font-size: 12px; background: var(--muted); padding: 1px 4px; border-radius: 4px; }
+.fw-prose pre { background: var(--muted); padding: 10px 12px; border-radius: 8px; overflow: auto; }
+.fw-prose pre code { background: none; padding: 0; }
+.fw-prose blockquote { border-left: 3px solid var(--info); background: var(--info-muted); padding: 8px 12px; border-radius: 4px; }
+.fw-prose table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.fw-prose th, .fw-prose td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; vertical-align: top; }
+.fw-prose th { background: var(--muted); font-weight: 600; }
+.fw-prose .fw-run { position: relative; }
+.fw-prose .fw-run button { position: absolute; top: 6px; right: 6px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; padding: 2px 10px; border-radius: 6px; }
+
+[data-density="compact"] {
+	--control-h: 24px;
+	--row-h: 22px;
+	--tab-h: 30px;
+	--pad: 8px;
+	--font-size: 12px;
+}
+[data-density="spacious"] {
+	--control-h: 32px;
+	--row-h: 32px;
+	--tab-h: 40px;
+	--pad: 16px;
+	--font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--duration-fast: 0ms;
+		--duration-base: 0ms;
+	}
+}
+[data-reduced-motion="true"] {
+	--duration-fast: 0ms;
+	--duration-base: 0ms;
+}
+
+@keyframes fw-shake {
+	0%, 100% { transform: translateX(0); }
+	15% { transform: translateX(-8px); }
+	30% { transform: translateX(7px); }
+	45% { transform: translateX(-5px); }
+	60% { transform: translateX(4px); }
+	75% { transform: translateX(-2px); }
+	90% { transform: translateX(1px); }
+}
+.fw-shake {
+	animation: fw-shake 280ms linear;
+}
+@keyframes fw-flash {
+	0%, 100% { box-shadow: 0 0 0 0 transparent; }
+	50% { box-shadow: 0 0 0 2px var(--ring); }
+}
+.fw-flash {
+	animation: fw-flash 180ms ease-out 2;
+}
+
+/* ICURUS maps (the workspace stage, the Landing globe): MapLibre's attribution in the app's colours,
+   collapsed to its (i) button until pointed at or focused, so it never covers the map tools */
+.icurus-stage .maplibregl-ctrl.maplibregl-ctrl-attrib {
+	background: color-mix(in srgb, var(--background) 85%, transparent);
+	color: var(--muted-foreground);
+	font-size: 10px;
+}
+.icurus-stage .maplibregl-ctrl.maplibregl-ctrl-attrib:not(:hover):not(:focus-within) .maplibregl-ctrl-attrib-inner {
+	display: none;
+}
+.icurus-stage .maplibregl-ctrl-attrib a {
+	color: var(--muted-foreground);
+}
+.dark .icurus-stage .maplibregl-ctrl-attrib-button {
+	filter: invert(1);
+}

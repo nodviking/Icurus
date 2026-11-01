@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "fanwit-child-windows",
+  "description": "Owned windows (child, panel, sheet, palette, splash, tray): no process control or deep links.",
+  "windows": ["child-*", "panel-*", "sheet-*", "palette-*", "splash-*", "tray-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-set-title",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-set-theme",
+    "core:window:allow-set-background-color",
+    "log:default",
+    "dialog:default",
+    "notification:default",
+    "opener:default"
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- The channels plugin CSS could load remote content through (beacons, tracking pixels), closed
+		     on the web as tauri.conf.json closes them on the desktop. The CSS sanitizer is not the boundary. -->
+		<meta http-equiv="Content-Security-Policy" content="img-src 'self' asset: http://asset.localhost data: blob: https://tiles.maps.eox.at https://tile.openstreetmap.org https://s3.amazonaws.com http://localhost:8001 https://tiles.icurus.app https://lh3.googleusercontent.com; font-src 'self' data:; media-src 'self' asset: http://asset.localhost data: blob:" />
+		<script>
+			// Apply the last theme before the first frame so windows never flash (Section 11.3).
+			try {
+				var css = localStorage.getItem("fw:theme-css");
+				var dark = localStorage.getItem("fw:theme-dark");
+				if (dark === null) dark = matchMedia("(prefers-color-scheme: dark)").matches ? "1" : "0";
+				if (dark === "1") document.documentElement.classList.add("dark");
+				document.documentElement.style.colorScheme = dark === "1" ? "dark" : "light";
+				document.documentElement.style.background = localStorage.getItem("fw:theme-bg") || (dark === "1" ? "#09090b" : "#ffffff");
+				if (css) {
+					var s = document.createElement("style");
+					s.id = "fw-theme";
+					s.textContent = css;
+					document.head.appendChild(s);
+				}
+			} catch (e) {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="off">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

@@ -1,0 +1,68 @@
+{
+	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+	"productName": "ICURUS",
+	"mainBinaryName": "icurus",
+	"version": "1.0.0",
+	"identifier": "app.icurus.desktop",
+	"build": {
+		"frontendDist": "../build",
+		"devUrl": "http://localhost:3000",
+		"beforeDevCommand": "pnpm dev",
+		"beforeBuildCommand": "pnpm build",
+		"removeUnusedCommands": true
+	},
+	"app": {
+		"withGlobalTauri": false,
+		"windows": [],
+		"security": {
+			"csp": {
+				"default-src": "'self'",
+				"script-src": "'self' blob: fanwit-plugin: http://fanwit-plugin.localhost",
+				"style-src": "'self' 'unsafe-inline'",
+				"img-src": "'self' asset: http://asset.localhost data: blob: https://tiles.maps.eox.at https://tile.openstreetmap.org https://s3.amazonaws.com https://api.icurus.app https://tiles.icurus.app",
+				"font-src": "'self' data:",
+				"connect-src": "'self' ipc: http://ipc.localhost fanwit-plugin: http://fanwit-plugin.localhost https://tiles.maps.eox.at https://tile.openstreetmap.org https://s3.amazonaws.com https://api.icurus.app https://tiles.icurus.app wss://api.icurus.app",
+				"worker-src": "'self' blob:",
+				"frame-src": "'self' blob: fanwit-plugin: http://fanwit-plugin.localhost isolation: http://*.localhost",
+				"object-src": "'none'"
+			},
+			"devCsp": {
+				"default-src": "'self'",
+				"script-src": "'self' 'unsafe-eval' 'unsafe-inline' blob: fanwit-plugin: http://fanwit-plugin.localhost",
+				"style-src": "'self' 'unsafe-inline'",
+				"img-src": "'self' asset: http://asset.localhost data: blob: https://tiles.maps.eox.at https://tile.openstreetmap.org https://s3.amazonaws.com http://localhost:8000 http://localhost:8001",
+				"font-src": "'self' data:",
+				"connect-src": "'self' ipc: http://ipc.localhost ws://localhost:3000 http://localhost:3000 fanwit-plugin: http://fanwit-plugin.localhost https://tiles.maps.eox.at https://tile.openstreetmap.org https://s3.amazonaws.com http://localhost:8000 http://localhost:8001 ws://localhost:8000",
+				"worker-src": "'self' blob:",
+				"frame-src": "'self' blob: fanwit-plugin: http://fanwit-plugin.localhost isolation: http://*.localhost",
+				"object-src": "'none'"
+			},
+			"pattern": {
+				"use": "isolation",
+				"options": {
+					"dir": "../isolation-src"
+				}
+			}
+		}
+	},
+	"plugins": {
+		"deep-link": {
+			"desktop": {
+				"schemes": [
+					"icurus"
+				]
+			}
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": "all",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		]
+	}
+}
