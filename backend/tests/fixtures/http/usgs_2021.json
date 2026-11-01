@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "id": "us3", "properties": {"mag": 2.9, "place": "near Joshimath, India", "time": 1614582000000, "magType": "mb", "type": "earthquake"}, "geometry": {"type": "Point", "coordinates": [79.6, 30.6, 8]}}]}

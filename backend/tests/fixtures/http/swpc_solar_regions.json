@@ -1,0 +1,5 @@
+[
+ {"observed_date": "2026-10-29", "region": 4251, "latitude": -12, "longitude": 34, "location": "S12E34", "carrington_longitude": 210, "area": 120, "spot_class": "Cso", "mag_class": "B"},
+ {"observed_date": "2026-10-30", "region": 4251, "latitude": -12, "longitude": 47, "location": "S12E47", "carrington_longitude": 210, "area": 140, "spot_class": "Dao", "mag_class": "BG"},
+ {"observed_date": "2026-10-30", "region": 4252, "latitude": 9, "longitude": -20, "location": "N09W20", "carrington_longitude": 290, "area": 30, "spot_class": "Axx", "mag_class": "A"}
+]

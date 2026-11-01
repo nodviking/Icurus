@@ -1,0 +1,415 @@
+{
+ "1_silchar": {
+  "question": "Did the July 2024 monsoon flood fields near Silchar, and how much?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Silchar",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "July 2024",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [
+   {
+    "operation": "measure",
+    "measurand": "flooded_area",
+    "object": "flood",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "map"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "2_joshimath": {
+  "question": "Has earthquake activity near Joshimath changed since 2020?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Joshimath",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "since 2020",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [
+   {
+    "operation": "trend",
+    "measurand": "seismicity_rate",
+    "object": "earthquake",
+    "sub_question": null
+   },
+   {
+    "operation": "characterise",
+    "measurand": "b_value",
+    "object": "earthquake",
+    "sub_question": null
+   }
+  ],
+  "comparison": {
+   "type": "before_after",
+   "against": "before 2020"
+  },
+  "audience": "general",
+  "output_hints": [
+   "chart",
+   "map"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "3_storm": {
+  "question": "How strong was the storm on 10 May 2024?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Earth",
+    "frame": "global",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "10 May 2024",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [
+   {
+    "operation": "measure",
+    "measurand": "kp",
+    "object": "geomagnetic_storm",
+    "sub_question": null
+   },
+   {
+    "operation": "classify",
+    "measurand": "storm_scale",
+    "object": "geomagnetic_storm",
+    "sub_question": null
+   }
+  ],
+  "comparison": {
+   "type": "historical_rank",
+   "against": "since 2003"
+  },
+  "audience": "general",
+  "output_hints": [
+   "chart"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "4_surya": {
+  "question": "Could Surya have predicted the X-flares of early May 2024?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Sun",
+    "frame": "heliographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "early May 2024",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [
+   {
+    "operation": "forecast",
+    "measurand": "flare_probability",
+    "object": "solar_flare",
+    "sub_question": null
+   },
+   {
+    "operation": "classify",
+    "measurand": "flare_class",
+    "object": "solar_flare",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "timeseries",
+   "image"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "5_shackleton": {
+  "question": "How heavily cratered is the floor of Shackleton crater?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Shackleton crater",
+    "frame": "selenographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "",
+   "start": null,
+   "end": null,
+   "relative": "none"
+  },
+  "asks": [
+   {
+    "operation": "characterise",
+    "measurand": "crater_density",
+    "object": "crater",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "image",
+   "chart"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "6_ngc1300": {
+  "question": "What type of galaxy is NGC 1300?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "NGC 1300",
+    "frame": "sky_icrs",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "",
+   "start": null,
+   "end": null,
+   "relative": "none"
+  },
+  "asks": [
+   {
+    "operation": "classify",
+    "measurand": "galaxy_type",
+    "object": "galaxy",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "image"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "7_chennai": {
+  "question": "Is the sea off Chennai unusually warm this month?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Chennai",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "this month",
+   "start": null,
+   "end": null,
+   "relative": "recent"
+  },
+  "asks": [
+   {
+    "operation": "compare",
+    "measurand": "sst_anomaly",
+    "object": "sea_surface",
+    "sub_question": null
+   },
+   {
+    "operation": "detect",
+    "measurand": "event_count",
+    "object": "marine_heatwave",
+    "sub_question": null
+   }
+  ],
+  "comparison": {
+   "type": "baseline",
+   "against": "1991 to 2020"
+  },
+  "audience": "general",
+  "output_hints": [
+   "map",
+   "timeseries"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "8_delhi": {
+  "question": "Is Delhi getting hotter and are heatwaves more frequent?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Delhi",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "since 1940",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [
+   {
+    "operation": "trend",
+    "measurand": "temperature",
+    "object": null,
+    "sub_question": null
+   },
+   {
+    "operation": "trend",
+    "measurand": "event_count",
+    "object": "heatwave",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "timeseries"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "springfield": {
+  "question": "How much rain fell in Springfield last month?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [
+   {
+    "text": "Springfield",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "last month",
+   "start": null,
+   "end": null,
+   "relative": "recent"
+  },
+  "asks": [
+   {
+    "operation": "measure",
+    "measurand": "precipitation",
+    "object": null,
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "chart"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "followup_2019": {
+  "question": "and in 2019?",
+  "language": "en",
+  "kind": "analytical",
+  "targets": [],
+  "time": {
+   "text": "in 2019",
+   "start": null,
+   "end": null,
+   "relative": "historical"
+  },
+  "asks": [],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "chart"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "explain_aurora": {
+  "question": "What causes auroras?",
+  "language": "en",
+  "kind": "explanatory",
+  "targets": [],
+  "time": {
+   "text": "",
+   "start": null,
+   "end": null,
+   "relative": "none"
+  },
+  "asks": [
+   {
+    "operation": "explain",
+    "measurand": "aurora_mechanism",
+    "object": "aurora",
+    "sub_question": null
+   }
+  ],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "none"
+  ],
+  "assumptions": [],
+  "clarify": null
+ },
+ "refuse_quake": {
+  "question": "When will the next earthquake hit Joshimath?",
+  "language": "en",
+  "kind": "out_of_scope",
+  "targets": [
+   {
+    "text": "Joshimath",
+    "frame": "earth_geographic",
+    "role": "subject"
+   }
+  ],
+  "time": {
+   "text": "",
+   "start": null,
+   "end": null,
+   "relative": "future"
+  },
+  "asks": [],
+  "comparison": null,
+  "audience": "general",
+  "output_hints": [
+   "none"
+  ],
+  "assumptions": [],
+  "clarify": null
+ }
+}

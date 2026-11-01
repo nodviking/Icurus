@@ -1,0 +1,1 @@
+{"latitude": 28.625, "longitude": 77.25, "elevation": 216, "hourly_units": {"time": "iso8601", "temperature_2m": "\u00b0C", "wind_speed_10m": "m/s"}, "hourly": {"time": ["2026-10-31T00:00", "2026-10-31T01:00"], "temperature_2m": [21.4, 20.9], "wind_speed_10m": [1.2, 1.4]}}

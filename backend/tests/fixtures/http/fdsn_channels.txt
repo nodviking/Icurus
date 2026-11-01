@@ -1,0 +1,4 @@
+#Network|Station|Location|Channel|Latitude|Longitude|Elevation|Depth|Azimuth|Dip|SensorDescription|Scale|ScaleFreq|ScaleUnits|SampleRate|StartTime|EndTime
+IN|TEH||HHZ|30.39|78.48|1700|0|0|-90|STS-2|1|1|M/S|100|2005-01-01T00:00:00|
+IN|TEH||HHN|30.39|78.48|1700|0|0|0|STS-2|1|1|M/S|100|2005-01-01T00:00:00|
+IN|TEH||HHE|30.39|78.48|1700|0|90|0|STS-2|1|1|M/S|100|2005-01-01T00:00:00|

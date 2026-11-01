@@ -1,0 +1,5 @@
+{"results": [
+ {"id": 4409896, "name": "Springfield", "latitude": 37.21533, "longitude": -93.29824, "feature_code": "PPLA2", "country": "United States", "admin1": "Missouri"},
+ {"id": 4250542, "name": "Springfield", "latitude": 39.80172, "longitude": -89.64371, "feature_code": "PPLA", "country": "United States", "admin1": "Illinois"},
+ {"id": 4951788, "name": "Springfield", "latitude": 42.10148, "longitude": -72.58981, "feature_code": "PPLA2", "country": "United States", "admin1": "Massachusetts"}
+]}

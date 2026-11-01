@@ -1,0 +1,2 @@
+#Network | Station | Latitude | Longitude | Elevation | SiteName | StartTime | EndTime
+IU|ANMO|34.945981|-106.457133|1671.0|Albuquerque, New Mexico, USA|2002-11-19T21:07:00|

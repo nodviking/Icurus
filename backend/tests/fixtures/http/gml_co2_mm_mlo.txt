@@ -1,0 +1,5 @@
+# CO2 monthly means, Mauna Loa (test sample)
+#  year month decimal average deseasonalized ndays sdev unc
+  2015     1  2015.042   399.98   399.87  30  0.56  0.20
+  2015     2  2015.125   400.28   399.72  27  0.62  0.23
+  2025    12  2025.958   427.10   427.80  29  0.40  0.14

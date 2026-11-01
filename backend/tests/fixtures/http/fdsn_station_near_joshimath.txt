@@ -1,0 +1,3 @@
+#Network | Station | Latitude | Longitude | Elevation | SiteName | StartTime | EndTime
+IN|DEL|28.6|77.2|220.0|New Delhi|2000-01-01T00:00:00|
+IN|TEH|30.39|78.48|1700.0|Tehri|2005-01-01T00:00:00|

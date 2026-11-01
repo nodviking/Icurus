@@ -1,0 +1,1 @@
+{"latitude": 28.625, "longitude": 77.25, "elevation": 216, "daily_units": {"time": "iso8601", "temperature_2m_max": "\u00b0C", "precipitation_sum": "mm"}, "daily": {"time": ["1991-01-01", "1991-01-02", "1991-01-03"], "temperature_2m_max": [19.1, 18.4, 20.2], "precipitation_sum": [0.0, 1.2, 0.0]}}

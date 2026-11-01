@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Sesame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Target option="SNV">
+  <name>NGC1300</name>
+  <Resolver name="S=Simbad (CDS, via client/server)">
+    <otype>GiG</otype>
+    <jpos>03:19:41.07 -19:24:40.9</jpos>
+    <jradeg>49.92113</jradeg>
+    <jdedeg>-19.41136</jdedeg>
+    <oname>NGC  1300</oname>
+  </Resolver>
+</Target>
+</Sesame>
