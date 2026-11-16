@@ -156,21 +156,43 @@ async def _run_on_worker(worker_name: str, t: TaskSpec, inputs: dict[str, dict[s
             # Inline: safe for small payloads
             input_refs.append({"kind": upstream_output.get("kind", "unknown") if isinstance(upstream_output, dict) else "inline", "source": {"type": "inline", "data": upstream_output}, "name": port_name})
 
+    # upload URLs into the exchange bucket, only while its limits have room (exchange.py)
+    from icurus.execution import exchange
+
+    upload_note: str | None = None
+    try:
+        outputs, why = await exchange.issue(worker_name, task_id, t.capability, t.params)
+        if why:
+            upload_note = f"Model outputs were not uploaded because {why}; they stay on the worker until the task expires."
+    except Exception:
+        log.warning("could not issue exchange upload URLs for %s", task_id, exc_info=True)
+        outputs = []
+
     task_request = {
         "task_id": task_id,
         "capability": t.capability,
         "capability_version": t.version,
         "inputs": input_refs,
         "params": t.params,
-        "outputs": [],
+        "outputs": outputs,
         "deadline_s": 600,
     }
+
+    async def settle(artifacts: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+        if not outputs:
+            return artifacts, []
+        try:
+            return await exchange.settle(task_id, artifacts)
+        except Exception:
+            log.warning("could not measure exchange uploads for %s", task_id, exc_info=True)
+            return artifacts, []
 
     # --- 3. submit and poll ---
     log.info("submitting task %s (%s) to worker %s", task_id, t.capability, worker_name)
     try:
         state = await client.run(worker_name, task_request)
     except Exception as exc:
+        await settle([])
         # WorkerCallError or network failures
         code = getattr(exc, "error", {}).get("code", "worker_error") if hasattr(exc, "error") else "worker_error"
         msg = str(exc)
@@ -185,6 +207,9 @@ async def _run_on_worker(worker_name: str, t: TaskSpec, inputs: dict[str, dict[s
         raise EngineError(_code_map.get(code, "worker_error"), f"Worker '{worker_name}' returned error for {t.capability}: {msg}") from exc
 
     # --- 4. normalise output ---
+    artifacts, upload_warnings = await settle(state.get("artifacts") or [])
+    state["artifacts"] = artifacts
+    state["warnings"] = [*(state.get("warnings") or []), *upload_warnings, *([upload_note] if upload_note else [])]
     if state["status"] == "failed":
         err = (state.get("error") or {})
         raise EngineError(err.get("code", "worker_error"), err.get("message", f"Worker task {task_id} failed on '{worker_name}'"))

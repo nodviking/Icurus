@@ -33,6 +33,14 @@ async def check_worker(wid: str, admin: AsAdmin, db: Db):
     return worker_out(await db.get(Worker, wid))
 
 
+@router.get("/exchange")
+async def exchange_usage(admin: AsAdmin, db: Db):
+    """The worker exchange bucket's usage against its storage, daily and monthly limits."""
+    from icurus.execution.exchange import status
+
+    return await status(db)
+
+
 @router.get("/llm/budget")
 async def llm_budget(admin: AsAdmin):
     from icurus.llm.gateway import scheduler

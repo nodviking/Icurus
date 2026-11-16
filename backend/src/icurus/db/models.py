@@ -618,6 +618,26 @@ class Worker(Base):
     last_error: Mapped[dict | None] = mapped_column(JSONB)
 
 
+class ExchangeObject(Base):
+    """One pre-signed upload URL issued to a worker, and the object it may have created in the
+    exchange bucket. The rows are the ledger the bucket limits are enforced from
+    (icurus/execution/exchange.py): issuing a URL counts as one Class A operation, measuring the
+    object afterwards as one Class B operation."""
+
+    __tablename__ = "exchange_objects"
+    key: Mapped[str] = mapped_column(String(300), primary_key=True)
+    worker: Mapped[str] = mapped_column(String(16))
+    task_id: Mapped[str] = mapped_column(String(64), index=True)
+    name: Mapped[str] = mapped_column(String(64))
+    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
+    #: measured size after the task; None until measured, 0 when nothing was uploaded
+    bytes: Mapped[int | None] = mapped_column(BigInteger)
+    measured_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    #: why the object was removed: expired, too_large
+    deleted_reason: Mapped[str | None] = mapped_column(String(20))
+
+
 class Target(Timestamped, Base):
     """What a question is about, in its frame (p. 30). Generalises Regions: every Region is an
     `earth_geographic` Target with the same id and `region_id` set. Geometry is GeoJSON, like

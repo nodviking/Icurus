@@ -60,9 +60,15 @@ async def lifespan(app: FastAPI):
     await _recover_jobs()
     await _recover_answers()
     await _sync_capabilities()
+    cleanup = None
+    if settings().exchange_configured():
+        from icurus.execution.exchange import cleanup_loop
+
+        cleanup = asyncio.create_task(cleanup_loop())
     yield
-    if relay:
-        relay.cancel()
+    for t in (relay, cleanup):
+        if t:
+            t.cancel()
 
 
 async def _sync_capabilities() -> None:

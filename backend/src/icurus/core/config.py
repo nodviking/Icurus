@@ -105,6 +105,24 @@ class Settings(BaseSettings):
     exchange_access_key: str = ""
     exchange_secret_key: str = ""
     exchange_put_ttl_s: int = 1800
+    # Spending guards for the bucket (Cloudflare R2 free tier: 10 GB stored, 1 million Class A and
+    # 10 million Class B operations a month). R2 itself has no spending cap, so the backend refuses
+    # to issue upload URLs once any of these would be crossed; outputs then stay on the worker disk.
+    # A pre-signed PUT cannot cap the size of what is sent, so each object is measured after the
+    # task and deleted when it is over the per-object limit.
+    exchange_max_object_mb: int = 200
+    exchange_max_total_gb: float = 9.0  # 1 GB of headroom under the 10 GB free tier
+    exchange_daily_uploads: int = 1000
+    exchange_daily_gb: float = 2.0
+    exchange_month_class_a: int = 1_000_000
+    exchange_month_class_b: int = 10_000_000
+    exchange_quota_warn: float = 0.7
+    # temporary model outputs are deleted this long after their URL was issued
+    exchange_retention_h: int = 24
+    exchange_cleanup_interval_s: int = 3600
+
+    def exchange_configured(self) -> bool:
+        return bool(self.exchange_endpoint and self.exchange_bucket and self.exchange_access_key and self.exchange_secret_key)
 
     # data providers (p. 46 to 47)
     copernicus_marine_username: str = ""
@@ -144,6 +162,8 @@ def check_production(s: Settings) -> list[str]:
         problems.append("ICURUS_WEB_ORIGIN must be an https:// origin outside development")
     if any(s.worker_urls().values()) and len(s.worker_secret) < 32:
         problems.append("ICURUS_WORKER_SECRET must be at least 32 characters when a worker URL is set")
+    if s.exchange_configured() and s.exchange_retention_h * 3600 <= s.exchange_put_ttl_s:
+        problems.append("ICURUS_EXCHANGE_RETENTION_H must outlast ICURUS_EXCHANGE_PUT_TTL_S, or cleanup can delete objects a worker is still uploading")
     return problems
 
 
